@@ -1,0 +1,22 @@
+<Window x:Class="GreenView.WarningWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="安全提示" Width="460" Height="280"
+        WindowStartupLocation="CenterScreen" Topmost="True" ResizeMode="NoResize"
+        ShowInTaskbar="True"
+        Background="#121212" Foreground="#E6E6E6"
+        Icon="pack://application:,,,/greenview.ico">
+  <Grid Margin="24">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <TextBlock x:Name="TitleText" FontSize="22" FontWeight="Bold" Foreground="#3DDC84"/>
+    <StackPanel Grid.Row="1" Margin="0,16,0,16">
+      <TextBlock x:Name="MessageText" TextWrapping="Wrap" FontSize="14"/>
+      <TextBlock x:Name="HostText" Margin="0,12,0,0" FontWeight="Bold"/>
+    </StackPanel>
+    <Button Grid.Row="2" Content="离开" Width="96" Height="32" HorizontalAlignment="Right" Click="Leave_Click"/>
+  </Grid>
+</Window>

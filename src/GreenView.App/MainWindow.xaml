@@ -1,0 +1,60 @@
+<Window x:Class="GreenView.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="绿色访问" Width="760" Height="560"
+        WindowStartupLocation="CenterScreen"
+        Background="#121212" Foreground="#E6E6E6"
+        Icon="pack://application:,,,/greenview.ico">
+  <DockPanel Margin="16">
+    <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+      <TextBlock Text="绿色访问" FontSize="24" FontWeight="Bold" Foreground="#3DDC84"/>
+      <TextBlock x:Name="StatusText" Margin="0,6,0,8" Foreground="#E6E6E6"/>
+      <StackPanel Orientation="Horizontal">
+        <Button x:Name="ToggleButton" Width="96" Height="30" Margin="0,0,8,0" Click="Toggle_Click"/>
+        <Button Content="刷新记录" Width="96" Height="30" Click="RefreshLogs_Click"/>
+      </StackPanel>
+    </StackPanel>
+    <TabControl>
+      <TabItem Header="黑名单">
+        <DockPanel Margin="8">
+          <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
+            <TextBox x:Name="BlockInput" Width="280" Height="28"/>
+            <Button Content="添加" Width="72" Margin="8,0,0,0" Click="AddBlock_Click"/>
+            <Button Content="删除选中" Width="88" Margin="8,0,0,0" Click="RemoveBlock_Click"/>
+            <Button Content="导入" Width="72" Margin="8,0,0,0" Click="ImportBlock_Click"/>
+            <Button Content="导出" Width="72" Margin="8,0,0,0" Click="ExportBlock_Click"/>
+          </StackPanel>
+          <ListBox x:Name="BlockList"/>
+        </DockPanel>
+      </TabItem>
+      <TabItem Header="白名单">
+        <DockPanel Margin="8">
+          <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
+            <TextBox x:Name="WhiteInput" Width="280" Height="28"/>
+            <Button Content="添加" Width="72" Margin="8,0,0,0" Click="AddWhite_Click"/>
+            <Button Content="删除选中" Width="88" Margin="8,0,0,0" Click="RemoveWhite_Click"/>
+          </StackPanel>
+          <ListBox x:Name="WhiteList"/>
+        </DockPanel>
+      </TabItem>
+      <TabItem Header="访问记录">
+        <DockPanel Margin="8">
+          <Button DockPanel.Dock="Bottom" Content="清空记录" Width="96" Height="30" HorizontalAlignment="Left" Margin="0,8,0,0" Click="ClearLogs_Click"/>
+          <ListBox x:Name="LogList"/>
+        </DockPanel>
+      </TabItem>
+      <TabItem Header="设置">
+        <StackPanel Margin="12">
+          <CheckBox x:Name="AutoStartBox" Content="开机自启" Margin="0,0,0,12" Click="AutoStart_Click"/>
+          <TextBlock Text="提示标题"/>
+          <TextBox x:Name="TitleBox" Height="28" Margin="0,4,0,12"/>
+          <TextBlock Text="提示内容"/>
+          <TextBox x:Name="MessageBox" Height="72" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,4,0,12"/>
+          <Button Content="保存提示文案" Width="120" HorizontalAlignment="Left" Click="SaveWarn_Click"/>
+          <TextBlock Margin="0,16,0,0" TextWrapping="Wrap"
+                     Text="保护开启后会写入 hosts 拦截名单网站。如果弹出管理员确认，请选择允许。关闭软件或暂停保护时会恢复原来的系统代理和 hosts。"/>
+        </StackPanel>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</Window>
