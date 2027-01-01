@@ -5,12 +5,18 @@ internal static class SelfCheck
     public static int Run()
     {
         var failed = 0;
-        failed += Check("normalize www", DomainMatcher.NormalizeHost("https://WWW.Example.COM/a") == "www.example.com");
+        failed += Check("normalize www", DomainMatcher.NormalizeHost("https://WWW.Example.COM/a") == "example.com");
+        failed += Check("normalize http www", DomainMatcher.NormalizeHost("http://www.80mt.com") == "80mt.com");
+        failed += Check("normalize https www", DomainMatcher.NormalizeHost("https://www.80mt.com/path") == "80mt.com");
         failed += Check("subdomain match", DomainMatcher.IsMatch("www.example.com", ["example.com"]));
         failed += Check("exact match", DomainMatcher.IsMatch("example.com", ["example.com"]));
         failed += Check("no partial suffix", !DomainMatcher.IsMatch("notexample.com", ["example.com"]));
         failed += Check("whitelist wins", !DomainMatcher.ShouldBlock("www.pornhub.com", ["pornhub.com"], ["pornhub.com"]));
         failed += Check("block subdomain", DomainMatcher.ShouldBlock("www.pornhub.com", ["pornhub.com"], []));
+        failed += Check("www list blocks apex", DomainMatcher.ShouldBlock("80mt.com", ["www.80mt.com"], []));
+        failed += Check("www list blocks www", DomainMatcher.ShouldBlock("https://www.80mt.com", ["www.80mt.com"], []));
+        failed += Check("www list blocks child", DomainMatcher.ShouldBlock("cdn.80mt.com", ["http://www.80mt.com"], []));
+        failed += Check("canonicalize www", DomainMatcher.Canonicalize(["www.80mt.com", "80mt.com"]).SequenceEqual(["80mt.com"]));
         failed += Check("local skip", !DomainMatcher.ShouldBlock("127.0.0.1", ["127.0.0.1"], []));
         failed += Check("parse list", DomainMatcher.ParseList("# c\nPornhub.com\npornhub.com\n").SequenceEqual(["pornhub.com"]));
         var section = HostsFile.BuildSection(["pornhub.com"], []);

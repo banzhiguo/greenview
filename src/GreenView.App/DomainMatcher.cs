@@ -35,12 +35,35 @@ internal static class DomainMatcher
 
         try
         {
-            return new IdnMapping().GetAscii(value);
+            value = new IdnMapping().GetAscii(value);
         }
         catch (ArgumentException)
         {
-            return value;
         }
+
+        // www.80mt.com and 80mt.com are the same site; keep the apex so subdomains match too.
+        if (value.StartsWith("www.", StringComparison.Ordinal))
+        {
+            var rest = value[4..];
+            if (rest.Contains('.'))
+                value = rest;
+        }
+
+        return value;
+    }
+
+    public static List<string> Canonicalize(IEnumerable<string> items)
+    {
+        var result = new List<string>();
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var item in items)
+        {
+            var host = NormalizeHost(item);
+            if (host.Length == 0 || !seen.Add(host))
+                continue;
+            result.Add(host);
+        }
+        return result;
     }
 
     public static bool IsMatch(string host, IEnumerable<string> domains)

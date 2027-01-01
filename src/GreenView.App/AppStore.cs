@@ -88,8 +88,8 @@ internal sealed class AppStore
                 state.Blocklist = DomainMatcher.ParseList(File.ReadAllText(bundled));
         }
 
-        state.Blocklist ??= [];
-        state.Whitelist ??= [];
+        state.Blocklist = DomainMatcher.Canonicalize(state.Blocklist ?? []);
+        state.Whitelist = DomainMatcher.Canonicalize(state.Whitelist ?? []);
         if (string.IsNullOrWhiteSpace(state.WarnTitle))
             state.WarnTitle = "安全提示";
         if (string.IsNullOrWhiteSpace(state.WarnMessage))

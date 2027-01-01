@@ -20,7 +20,6 @@
           <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
             <TextBox x:Name="BlockInput" Width="280" Height="28"/>
             <Button Content="添加" Width="72" Margin="8,0,0,0" Click="AddBlock_Click"/>
-            <Button Content="删除选中" Width="88" Margin="8,0,0,0" Click="RemoveBlock_Click"/>
             <Button Content="导入" Width="72" Margin="8,0,0,0" Click="ImportBlock_Click"/>
             <Button Content="导出" Width="72" Margin="8,0,0,0" Click="ExportBlock_Click"/>
           </StackPanel>
@@ -32,7 +31,6 @@
           <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
             <TextBox x:Name="WhiteInput" Width="280" Height="28"/>
             <Button Content="添加" Width="72" Margin="8,0,0,0" Click="AddWhite_Click"/>
-            <Button Content="删除选中" Width="88" Margin="8,0,0,0" Click="RemoveWhite_Click"/>
           </StackPanel>
           <ListBox x:Name="WhiteList"/>
         </DockPanel>

@@ -51,19 +51,6 @@ public partial class MainWindow : Window
         RefreshAll();
     }
 
-    private void RemoveBlock_Click(object sender, RoutedEventArgs e) => RemoveSelected(BlockList, _app.Store.State.Blocklist);
-    private void RemoveWhite_Click(object sender, RoutedEventArgs e) => RemoveSelected(WhiteList, _app.Store.State.Whitelist);
-
-    private void RemoveSelected(System.Windows.Controls.ListBox box, List<string> list)
-    {
-        if (box.SelectedItem is not string host)
-            return;
-        list.Remove(host);
-        _app.Store.Save();
-        _app.ReloadHosts();
-        RefreshAll();
-    }
-
     private void ImportBlock_Click(object sender, RoutedEventArgs e)
     {
         var dialog = new Microsoft.Win32.OpenFileDialog { Filter = "文本文件|*.txt|所有文件|*.*" };
